@@ -1,0 +1,39 @@
+static void Main(string[] args)
+{
+    List<string> vhod = Console.ReadLine().Split(' ').ToList();
+
+    List<int> chisla = new List<int>();
+    foreach (string duma in vhod)
+    {
+        int chislo = int.Parse(duma);
+        chisla.Add(chislo);
+    }
+
+    foreach (int chislo in chisla)
+    {
+        Console.WriteLine(chislo);
+    }
+
+    Console.WriteLine("Broi: " + chisla.Count);
+
+    List<int> novSpisak = new List<int>();
+    foreach (int chislo in chisla)
+    {
+        if (chislo > 0 && chislo % 2 == 0 && !novSpisak.Contains(chislo))
+        {
+            novSpisak.Add(chislo);
+        }
+    }
+
+    Console.WriteLine(string.Join(", ", novSpisak));
+
+    int suma = 0;
+    foreach (int chislo in novSpisak)
+    {
+        suma += chislo;
+    }
+
+    Console.WriteLine("Broi filtrirani: " + novSpisak.Count);
+    Console.WriteLine("Suma: " + suma);
+}
+
