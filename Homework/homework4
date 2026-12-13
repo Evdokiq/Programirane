@@ -1,0 +1,12 @@
+ string vhod = Console.ReadLine();
+        string[] imena = vhod.Split(',');
+
+        foreach (string ime in imena)
+        {
+            bool validnaDalzhina = ime.Length >= 3 && ime.Length <= 16;
+            bool zapochvaSBukva = char.IsLetter(ime[0]);
+            bool nyamaIntervali = !ime.Contains(" ");
+
+            if (validnaDalzhina && zapochvaSBukva && nyamaIntervali)
+            {
+                Console.WriteLine(ime);
